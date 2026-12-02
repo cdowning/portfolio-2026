@@ -1,19 +1,21 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 import CButton from '~/components/ui/CButton/CButton.vue'
 import FabricSwatches from '~/components/ui/FabricSwatches/FabricSwatches.vue'
 import CTag from '~/components/ui/CTag/CTag.vue'
 import type { SiteProfile } from '~/types/content'
 
+import { formatResumeUrl, getResumeSocialLinks } from './resumeContacts'
+
 const swatchColors = ['var(--support-highlight)', 'var(--color-blush-30)', 'var(--action)', 'var(--rule)'] as const
 
-defineProps<{
+const { profile } = defineProps<{
   capabilities: string[]
   profile: SiteProfile
 }>()
 
-const emit = defineEmits<{
-  print: []
-}>()
+const socialLinks = computed(() => getResumeSocialLinks(profile.contacts))
 </script>
 
 <template>
@@ -26,18 +28,17 @@ const emit = defineEmits<{
       <address class="resume-intro-contact">
         <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
         <span>{{ profile.location }}</span>
-        <a :href="profile.website">caitlinhawley.com</a>
+        <a :href="profile.website">{{ formatResumeUrl(profile.website) }}</a>
         <a
-          v-for="contact in profile.contacts.filter((item) => item.label === 'LinkedIn' || item.label === 'GitHub')"
+          v-for="contact in socialLinks"
           :key="contact.label"
           :href="contact.href"
           target="_blank"
           rel="noreferrer"
         >{{ contact.label }}</a>
       </address>
-      <div class="resume-intro-print">
-        <CButton @click="emit('print')">Print résumé</CButton>
-        <span>Cmd + P</span>
+      <div class="resume-intro-actions">
+        <CButton href="/caitlin-hawley-resume.pdf" download>Download résumé</CButton>
       </div>
       <p class="resume-intro-note" aria-hidden="true">Same ideas.<br>More possibilities.</p>
     </div>
@@ -143,14 +144,13 @@ const emit = defineEmits<{
   text-underline-offset: .25rem;
 }
 
-.resume-intro-print {
+.resume-intro-actions {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   margin-top: 2rem;
 }
-
-.resume-intro-print > span { font-size: var(--text-xs); }
 
 .resume-intro-note {
   bottom: 1.2rem;
@@ -292,8 +292,7 @@ const emit = defineEmits<{
 .resume-intro-arc { opacity: .25; }
 .resume-intro-swatches,
 .resume-intro-profile-note,
-.resume-intro-note,
-.resume-intro-print > span { display: none; }
+.resume-intro-note { display: none; }
 .resume-intro-ruler { left: 1.25rem; right: 1.25rem; }
 
 @media (min-width: 40rem) {
@@ -312,8 +311,7 @@ const emit = defineEmits<{
   .resume-intro-arc { opacity: 1; }
   .resume-intro-swatches { display: grid; }
   .resume-intro-profile-note,
-  .resume-intro-note,
-  .resume-intro-print > span { display: block; }
+  .resume-intro-note { display: block; }
   .resume-intro-ruler { left: 8rem; right: 8rem; }
 }
 

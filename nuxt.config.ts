@@ -1,5 +1,8 @@
 import { THEME_BOOTSTRAP_SCRIPT } from './app/utils/theme'
-import { DEFAULT_LOCAL_ORIGIN } from './app/utils/seo'
+import { DEFAULT_LOCAL_ORIGIN, resolveSearchSite } from './app/utils/seo'
+
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL ?? DEFAULT_LOCAL_ORIGIN
+const { indexable } = resolveSearchSite(siteUrl)
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-09-21',
@@ -20,7 +23,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      siteUrl: DEFAULT_LOCAL_ORIGIN,
+      siteUrl,
     },
   },
   gtag: {
@@ -38,6 +41,7 @@ export default defineNuxtConfig({
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'theme-color', content: '#fdfbf9' },
+        ...(!indexable ? [{ name: 'robots', content: 'noindex' }] : []),
       ],
       script: [{ innerHTML: THEME_BOOTSTRAP_SCRIPT }],
       link: [

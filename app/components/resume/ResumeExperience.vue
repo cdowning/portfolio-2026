@@ -12,7 +12,7 @@ const isCurrentRole = (role: ExperienceRole) => Boolean(role.current)
 </script>
 
 <template>
-  <section id="experience" class="resume-experience" aria-labelledby="resume-experience-title" data-reveal>
+  <section id="experience" class="resume-experience" aria-labelledby="resume-experience-title" tabindex="-1" data-reveal>
     <CSectionMarker class="resume-experience-marker" number="04" />
     <header>
       <h2 id="resume-experience-title">Experience</h2>

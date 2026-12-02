@@ -1,3 +1,5 @@
+import type { SiteProfile } from '../types/content'
+
 export const SOCIAL_PREVIEW = {
   path: '/images/social-preview.png',
   width: 1200,
@@ -5,6 +7,8 @@ export const SOCIAL_PREVIEW = {
   type: 'image/png',
   alt: 'Caitlin Hawley — frontend developer creating thoughtful interfaces from system to screen.',
 } as const
+
+export const STRUCTURED_DATA_PORTRAIT_PATH = '/images/hero-portrait-caitlin.png'
 
 export const SITE_NAME = 'Caitlin Hawley'
 export const PRODUCTION_ORIGIN = 'https://www.caitlinhawley.com'
@@ -55,9 +59,50 @@ export const SEARCH_ROUTES = {
 } as const satisfies Record<SearchRouteRecord['key'], SearchRouteRecord>
 
 interface PageSeoOptions {
+  profile: SiteProfile
   requestUrl?: string
   siteUrl: string
   route: SearchRouteRecord
+}
+
+interface JsonLdReference {
+  '@id': string
+}
+
+interface PersonJsonLd {
+  '@type': 'Person'
+  '@id': string
+  name: string
+  url: string
+  image: string
+  jobTitle: string
+  homeLocation: string
+  sameAs: string[]
+}
+
+interface WebSiteJsonLd {
+  '@type': 'WebSite'
+  '@id': string
+  url: string
+  name: string
+  author: JsonLdReference
+}
+
+interface ProfilePageJsonLd {
+  '@type': 'ProfilePage'
+  '@id': string
+  url: string
+  name: string
+  mainEntity: JsonLdReference
+}
+
+export interface StructuredDataGraph {
+  '@context': 'https://schema.org'
+  '@graph': [PersonJsonLd, WebSiteJsonLd | ProfilePageJsonLd]
+}
+
+export function serializeStructuredData(data: StructuredDataGraph): string {
+  return JSON.stringify(data).replaceAll('<', '\\u003C')
 }
 
 function normalizeOrigin(siteUrl: string): URL {
@@ -110,6 +155,59 @@ export function createCanonicalUrl(siteUrl: string, path: PublicRoutePath): stri
   return new URL(toCanonicalPath(path), `${origin}/`).toString()
 }
 
+function createSameAs(profile: SiteProfile): string[] {
+  return ['LinkedIn', 'GitHub', 'CodePen'].map((label) => {
+    const contact = profile.contacts.find(item => item.label === label)
+
+    if (!contact || !contact.external || !contact.href.startsWith('https://')) {
+      throw new TypeError(`Missing public ${label} profile URL`)
+    }
+
+    return contact.href
+  })
+}
+
+function createStructuredData(
+  site: SearchSite,
+  route: SearchRouteRecord,
+  profile: SiteProfile,
+  canonical: string,
+): StructuredDataGraph {
+  const homeUrl = createCanonicalUrl(site.origin, SEARCH_ROUTES.home.path)
+  const personId = new URL('#person', homeUrl).toString()
+  const person: PersonJsonLd = {
+    '@type': 'Person',
+    '@id': personId,
+    name: profile.name,
+    url: homeUrl,
+    image: new URL(STRUCTURED_DATA_PORTRAIT_PATH, `${site.origin}/`).toString(),
+    jobTitle: profile.role,
+    homeLocation: profile.location,
+    sameAs: createSameAs(profile),
+  }
+
+  const pageEntity: WebSiteJsonLd | ProfilePageJsonLd = route.key === 'home'
+    ? {
+        '@type': 'WebSite',
+        '@id': new URL('#website', homeUrl).toString(),
+        url: homeUrl,
+        name: site.siteName,
+        author: { '@id': personId },
+      }
+    : {
+        '@type': 'ProfilePage',
+        '@id': new URL('#profile-page', canonical).toString(),
+        url: canonical,
+        name: route.title,
+        mainEntity: { '@id': personId },
+      }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [person, pageEntity],
+  }
+}
+
 export function createPageSeo(options: PageSeoOptions) {
   const site = resolveSearchSite(resolveEnvironmentOrigin(options.siteUrl, options.requestUrl))
   const canonical = createCanonicalUrl(site.origin, options.route.path)
@@ -117,6 +215,7 @@ export function createPageSeo(options: PageSeoOptions) {
 
   return {
     canonical,
+    structuredData: createStructuredData(site, options.route, options.profile, canonical),
     meta: {
       title: options.route.title,
       description: options.route.description,

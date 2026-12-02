@@ -1,13 +1,19 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 import type { EducationEntry, ExperienceRole, SiteProfile, SkillGroup } from '~/types/content'
 
-defineProps<{
+import { formatResumeUrl, getResumeSocialLinks } from './resumeContacts'
+
+const { profile } = defineProps<{
   education: EducationEntry
   profile: SiteProfile
   roles: ExperienceRole[]
   skillGroups: SkillGroup[]
   toolkit: string[]
 }>()
+
+const socialLinks = computed(() => getResumeSocialLinks(profile.contacts))
 
 function forPrint(value: string) {
   return value.replace(/[–—‑]/g, '-')
@@ -26,9 +32,8 @@ function forPrint(value: string) {
         <address>
           <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
           <span>{{ profile.location }}</span>
-          <a :href="profile.website">caitlinhawley.com</a>
-          <a href="https://www.linkedin.com/in/caitlindowning/">linkedin.com/in/caitlindowning</a>
-          <a href="https://github.com/cdowning">github.com/cdowning</a>
+          <a :href="profile.website">{{ formatResumeUrl(profile.website) }}</a>
+          <a v-for="contact in socialLinks" :key="contact.label" :href="contact.href">{{ formatResumeUrl(contact.href) }}</a>
         </address>
       </header>
 

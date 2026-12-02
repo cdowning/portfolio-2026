@@ -188,7 +188,7 @@ useHeroScrollMotion(hero, stage)
 .hero[data-hero-motion='scroll'] .hero-stage {
   height: calc(100svh - var(--header-height));
   position: sticky;
-  top: var(--header-height);
+  top: 0;
 }
 
 .hero[data-hero-driver='native'] .hero-stage {
@@ -467,9 +467,9 @@ useHeroScrollMotion(hero, stage)
 }
 
 .hero-callout-03 {
-  left: 48.4%;
+  left: 42%;
   opacity: var(--hero-assemble);
-  top: 43.75%;
+  top: 43.8%;
 }
 
 .hero-callout-04 {
@@ -498,6 +498,7 @@ useHeroScrollMotion(hero, stage)
 }
 
 .hero-margin-note {
+  display: none;
   font-family: var(--font-note);
   font-size: var(--text-7xl);
   line-height: 2;
@@ -552,6 +553,7 @@ useHeroScrollMotion(hero, stage)
 .hero-stage { grid-template-columns: 1fr; }
 
 .hero-portrait {
+  aspect-ratio: 1098 / 1433;
   border-left: 0;
   border-top: 1px solid var(--rule);
   min-height: 34rem;
@@ -593,7 +595,7 @@ useHeroScrollMotion(hero, stage)
 
 .kicker { gap: .65rem; letter-spacing: .2em; margin-bottom: 2rem; }
 .hero-title { font-size: clamp(var(--text-4xl), 14vw, var(--text-6xl)); }
-.hero-facts { grid-template-columns: 1fr; }
+.hero-facts { gap: 1.5rem; grid-template-columns: 1fr; padding-top: 1.5rem; }
 .hero-facts > div + div { border-left: 0; padding-left: 0; }
 .hero-portrait-cover { height: 18%; }
 .hero-swatches { right: 1rem; top: 8rem; width: 2.7rem; }
@@ -603,10 +605,11 @@ useHeroScrollMotion(hero, stage)
   .hero-copy { padding: clamp(4rem, 7vw, 7rem) var(--hero-copy-inline-end) 3.5rem var(--page-gutter); }
   .kicker { gap: 1.1rem; letter-spacing: .34em; margin-bottom: 3.5rem; }
   .hero-title { font-size: var(--text-page-title); }
-  .hero-facts { grid-template-columns: .75fr 1.25fr; }
+  .hero-margin-note { display: block; }
+  .hero-facts { gap: 2rem; grid-template-columns: .75fr 1.25fr; padding-top: 1.75rem; }
   .hero-facts > div + div { border-left: 1px solid var(--rule-strong); padding-left: 2.5rem; }
   .hero-lower { margin-top: 2.5rem; }
-  .hero-portrait { min-height: 44rem; }
+  .hero-portrait { aspect-ratio: auto; min-height: 44rem; }
   .hero-portrait-grid { background-size: 1.65rem 1.65rem; inset: 2rem 2rem 4rem; opacity: .2; }
   .hero-image { width: min(92%, 50rem); }
   .hero-portrait-cover { height: 20%; }

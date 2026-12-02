@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 
 import { describe, expect, it } from 'vitest'
 
+import { profile } from '../../app/content/site'
 import {
   createCanonicalUrl,
   createPageSeo,
@@ -11,6 +12,7 @@ import {
   resolveEnvironmentOrigin,
   resolveSearchSite,
   SEARCH_ROUTES,
+  serializeStructuredData,
   SITE_NAME,
   SOCIAL_PREVIEW,
   toCanonicalPath,
@@ -34,6 +36,7 @@ describe('social metadata contract', () => {
     [DEFAULT_LOCAL_ORIGIN, `${DEFAULT_LOCAL_ORIGIN}/resume/`],
   ])('keeps canonical and image URLs on the configured %s origin', (siteUrl, expectedCanonical) => {
     const { canonical, meta } = createPageSeo({
+      profile,
       siteUrl,
       route: SEARCH_ROUTES.resume,
     })
@@ -124,5 +127,87 @@ describe('search identity and canonical routes', () => {
     expect(resolveEnvironmentOrigin(DEFAULT_LOCAL_ORIGIN, 'http://127.0.0.1:4310/resume')).toBe('http://127.0.0.1:4310')
     expect(resolveEnvironmentOrigin('https://dev.caitlinhawley.com', 'http://127.0.0.1:4310')).toBe('https://dev.caitlinhawley.com')
     expect(resolveEnvironmentOrigin(PRODUCTION_ORIGIN, 'http://127.0.0.1:4310')).toBe(PRODUCTION_ORIGIN)
+  })
+
+  it.each([
+    ['https://dev.caitlinhawley.com', 'https://dev.caitlinhawley.com'],
+    [PRODUCTION_ORIGIN, PRODUCTION_ORIGIN],
+    [DEFAULT_LOCAL_ORIGIN, DEFAULT_LOCAL_ORIGIN],
+  ])('builds one factual shared person identity for %s', (siteUrl, expectedOrigin) => {
+    const { structuredData } = createPageSeo({
+      profile,
+      siteUrl,
+      route: SEARCH_ROUTES.home,
+    })
+
+    expect(structuredData['@graph'][0]).toEqual({
+      '@type': 'Person',
+      '@id': `${expectedOrigin}/#person`,
+      name: 'Caitlin Hawley',
+      url: `${expectedOrigin}/`,
+      image: `${expectedOrigin}/images/hero-portrait-caitlin.png`,
+      jobTitle: 'Frontend Developer',
+      homeLocation: 'Franklin, Tennessee',
+      sameAs: [
+        'https://www.linkedin.com/in/caitlindowning/',
+        'https://github.com/cdowning',
+        'https://codepen.io/cdowning',
+      ],
+    })
+  })
+
+  it('associates the homepage website with the shared person', () => {
+    const { structuredData } = createPageSeo({
+      profile,
+      siteUrl: PRODUCTION_ORIGIN,
+      route: SEARCH_ROUTES.home,
+    })
+
+    expect(structuredData).toEqual({
+      '@context': 'https://schema.org',
+      '@graph': [
+        expect.objectContaining({
+          '@type': 'Person',
+          '@id': `${PRODUCTION_ORIGIN}/#person`,
+        }),
+        {
+          '@type': 'WebSite',
+          '@id': `${PRODUCTION_ORIGIN}/#website`,
+          url: `${PRODUCTION_ORIGIN}/`,
+          name: SITE_NAME,
+          author: { '@id': `${PRODUCTION_ORIGIN}/#person` },
+        },
+      ],
+    })
+  })
+
+  it('makes the shared person the résumé profile page main entity', () => {
+    const { structuredData } = createPageSeo({
+      profile,
+      siteUrl: 'https://dev.caitlinhawley.com',
+      route: SEARCH_ROUTES.resume,
+    })
+
+    expect(structuredData).toEqual({
+      '@context': 'https://schema.org',
+      '@graph': [
+        expect.objectContaining({
+          '@type': 'Person',
+          '@id': 'https://dev.caitlinhawley.com/#person',
+        }),
+        {
+          '@type': 'ProfilePage',
+          '@id': 'https://dev.caitlinhawley.com/resume/#profile-page',
+          url: 'https://dev.caitlinhawley.com/resume/',
+          name: SEARCH_ROUTES.resume.title,
+          mainEntity: { '@id': 'https://dev.caitlinhawley.com/#person' },
+        },
+      ],
+    })
+
+    const serialized = serializeStructuredData(structuredData)
+
+    expect(JSON.parse(serialized)).toEqual(structuredData)
+    expect(serialized).not.toMatch(/award|credential|employer|rating|testimonial/i)
   })
 })

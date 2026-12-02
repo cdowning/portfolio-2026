@@ -73,10 +73,10 @@ describe('component ownership', () => {
     expect(existsSync(new URL('app/components/home/HomeWork.vue', projectUrl))).toBe(true)
   })
 
-  it('keeps global composables limited to application-wide behavior and deferred print cleanup', () => {
+  it('keeps global composables limited to application-wide or shared route behavior', () => {
     expect(fileNames('app/composables')).toEqual([
       'useEditorialMotion.ts',
-      'usePrintResume.ts',
+      'usePageSeo.ts',
       'useTheme.ts',
     ])
   })

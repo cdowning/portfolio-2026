@@ -8,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-  <section id="about" class="about" aria-labelledby="about-title" data-reveal>
+  <section id="about" class="about" aria-labelledby="about-title" tabindex="-1" data-reveal>
     <CSectionMarker class="about-marker" number="03" />
     <div class="about-copy">
       <h2 id="about-title">About / How I work</h2>

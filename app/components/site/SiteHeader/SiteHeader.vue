@@ -17,11 +17,11 @@ const { close, isOpen, toggle, trigger } = useMobileNavigation()
 
 const triggerLabel = computed(() => isOpen.value ? 'Close navigation' : 'Open navigation')
 
-function currentState(item: NavigationItem): 'page' | 'location' | undefined {
-  if (route.path === '/resume' && item.href === '/resume') return 'page'
-  if (route.path !== '/') return undefined
-  if (item.href === `/#${activeSection.value}`) return 'location'
-  return undefined
+function currentState(item: NavigationItem): 'location' | undefined {
+  if (!activeSection.value) return undefined
+
+  const prefix = route.name === 'resume' ? '#' : '/#'
+  return item.href === `${prefix}${activeSection.value}` ? 'location' : undefined
 }
 </script>
 
@@ -76,9 +76,8 @@ function currentState(item: NavigationItem): 'page' | 'location' | undefined {
   display: grid;
   grid-template-areas: 'brand theme trigger';
   grid-template-columns: minmax(0, 1fr) 4.5rem 4.5rem;
-  min-height: 4.5rem;
-  position: sticky;
-  top: 0;
+  min-height: var(--site-header-height);
+  position: relative;
   z-index: 40;
 }
 
@@ -131,8 +130,11 @@ function currentState(item: NavigationItem): 'page' | 'location' | undefined {
   grid-column: 1 / -1;
   grid-template-columns: 1fr;
   left: 0;
-  min-height: calc(100svh - 4.5rem);
+  max-height: calc(100svh - var(--site-header-height));
+  min-height: calc(100svh - var(--site-header-height));
   opacity: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   pointer-events: none;
   position: absolute;
   right: 0;
@@ -221,7 +223,6 @@ function currentState(item: NavigationItem): 'page' | 'location' | undefined {
   .site-header {
     grid-template-areas: 'brand navigation theme';
     grid-template-columns: 1fr auto 4.5rem;
-    min-height: var(--header-height);
   }
 
   .brand {
@@ -239,8 +240,10 @@ function currentState(item: NavigationItem): 'page' | 'location' | undefined {
     border-bottom: 0;
     display: flex;
     grid-area: navigation;
+    max-height: none;
     min-height: 0;
     opacity: 1;
+    overflow: visible;
     pointer-events: auto;
     position: static;
     transform: none;

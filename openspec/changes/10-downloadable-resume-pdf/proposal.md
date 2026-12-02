@@ -1,16 +1,16 @@
 # Downloadable résumé PDF
 
-Replace the visitor-facing browser print workflow with a direct résumé PDF download after all other launch work is complete.
+Replace the visitor-facing browser print workflow with a direct download of the approved résumé PDF.
 
 ## Confirmed direction
 
-- This is the final implementation change, after production analytics.
-- The user will provide the approved final PDF asset at implementation time.
+- The user approved the final one-page PDF on November 18, 2026, including Poppins headings, Source Sans 3 body text, Vitest, and corrected heading spacing.
+- Deliver the approved asset and download action now. Production analytics remains tracked separately in change 09 and Task 3 below.
 - Publish the asset at the stable public path `/caitlin-hawley-resume.pdf`.
 - Rename the visible `Print résumé` action to `Download résumé`.
 - Remove the adjacent `Cmd + P` instruction.
 - Link directly to the supplied PDF; do not invoke `window.print()` from the visible interface.
-- Keep the hidden two-page `ResumePrint` composition and print styles as the maintainable source for future PDF revisions.
+- Keep the hidden two-page `ResumePrint` composition and its browser print styles. The approved one-page PDF is maintained through the editable Word copy in Drive.
 - Keep the web résumé route at `/resume` and the homepage `View full resume` action unchanged.
 
 ## Download behavior
@@ -22,7 +22,7 @@ Replace the visitor-facing browser print workflow with a direct résumé PDF dow
 
 ## Asset requirements
 
-- Valid PDF with exactly two US Letter pages.
+- Valid PDF with exactly one US Letter page, 10.5-point Source Sans 3 body text, embedded fonts, and at least three bullets for each of the six roles.
 - Matches the approved résumé content and visual hierarchy at the time of launch.
 - Contains selectable text and working links where supported by the supplied asset.
 - Uses a descriptive filename and document title.
@@ -30,8 +30,8 @@ Replace the visitor-facing browser print workflow with a direct résumé PDF dow
 
 ## Analytics dependency
 
-- Production analytics must be complete before this change.
-- Emit the approved résumé download event once per activation without including personal data.
+- Download event wiring requires the centralized production-only event contract from change 09. Asset delivery and the semantic link can proceed independently.
+- Once change 09 establishes that contract, emit the approved résumé download event once per activation without including personal data.
 - Local, preview, test, and Storybook environments must not send the production event.
 
 ## Boundaries
@@ -45,6 +45,6 @@ Replace the visitor-facing browser print workflow with a direct résumé PDF dow
 
 - The visible résumé action reads `Download résumé`, links to `/caitlin-hawley-resume.pdf`, and no longer presents `Cmd + P`.
 - The link works with keyboard and pointer input at supported responsive widths.
-- The supplied asset is present in generated output, returns as a PDF, and remains exactly two US Letter pages.
+- The supplied asset is present in generated output, returns as a PDF, and remains exactly one US Letter page.
 - The hidden print source continues to render as two Letter pages.
-- The approved analytics event fires once in production and nowhere else.
+- Task 3 remains open until the approved analytics event fires once in production and nowhere else.

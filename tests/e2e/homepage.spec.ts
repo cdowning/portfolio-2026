@@ -19,7 +19,7 @@ test.describe('homepage composition', () => {
     }
     await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Experience' }))
       .toHaveAttribute('href', '/#experience')
-    await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Resume' }))
+    await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Résumé' }))
       .toHaveCount(0)
 
     await expect(page.getByRole('link', { name: 'View my work' })).toHaveAttribute('href', '#work')
@@ -76,6 +76,7 @@ test.describe('homepage composition', () => {
 
     const contact = page.locator('.contact')
     const button = contact.getByRole('link', { name: 'Say hello' })
+    await expect(contact.getByText('caitlin.j.hawley@gmail.com', { exact: true })).toBeVisible()
     const flight = contact.locator('.contact-flight')
     const socials = contact.locator('.contact-socials')
 
@@ -175,15 +176,15 @@ test.describe('homepage composition', () => {
   })
 
   test('uses verified project destinations without invented portfolio metrics', async ({ page }) => {
-    await expect(page.getByRole('link', { name: 'View Component library' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Open Storybook' })).toHaveAttribute(
       'href',
       'https://storybook.caitlinhawley.com/',
     )
-    await expect(page.getByRole('link', { name: 'View Interaction studies' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Open skeleton demo on CodePen' })).toHaveAttribute(
       'href',
-      'https://codepen.io/cdowning',
+      'https://codepen.io/cdowning/pen/dEVWKb',
     )
-    await expect(page.getByRole('link', { name: 'View Frontend systems' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Read work experience' })).toHaveAttribute(
       'href',
       '/resume#experience',
     )
@@ -275,6 +276,9 @@ test.describe('homepage composition', () => {
   })
 
   test('renders the handwritten sign-off with Lindsey Signature from Adobe Fonts', async ({ page }) => {
+    await page.setViewportSize({ width: 640, height: 900 })
+    await page.reload()
+
     const note = page.locator('.hero-margin-note')
 
     await expect(page.locator('link[rel="stylesheet"][href="https://use.typekit.net/dsu3xor.css"]'))
@@ -287,6 +291,36 @@ test.describe('homepage composition', () => {
     expect(await page.evaluate(() => Array.from(document.fonts).some(font => (
       font.family === 'lindsey-signature' && font.status === 'loaded'
     )))).toBe(true)
+  })
+
+  test('hides the decorative signature on phones without changing tablet', async ({ page }) => {
+    const note = page.locator('.hero-margin-note')
+
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    await expect(note).toBeHidden()
+
+    await page.setViewportSize({ width: 640, height: 900 })
+    await expect(note).toBeVisible()
+  })
+
+  test('keeps mobile hero facts fully above the portrait', async ({ page }) => {
+    for (const width of [390, 568, 639]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/')
+
+      const separation = await page.locator('.hero-stage').evaluate((stage) => {
+        const facts = stage.querySelector<HTMLElement>('.hero-facts')
+        const image = stage.querySelector<HTMLImageElement>('.hero-image')
+        if (!facts || !image) throw new Error('Mobile hero content is missing')
+
+        const factsRect = facts.getBoundingClientRect()
+        const imageRect = image.getBoundingClientRect()
+        return imageRect.top - factsRect.bottom
+      })
+
+      expect(separation).toBeGreaterThanOrEqual(24)
+    }
   })
 
   test('places the larger Caitlin sign-off in the lower white copy panel', async ({ page }) => {
@@ -413,6 +447,40 @@ test.describe('homepage composition', () => {
     })
 
     expect(presentation.calloutBottom).toBeLessThanOrEqual(presentation.buttonCenterY - 8)
+  })
+
+  test('keeps the seam callout clear of the main construction arcs', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+
+    const gapToArcs = await page.locator('.hero-stage').evaluate((stage) => {
+      const callout = stage.querySelector<HTMLElement>('.hero-callout-03')
+      const paths = stage.querySelectorAll<SVGPathElement>(
+        '.hero-construction-path-solid, .hero-construction-path-dashed:not(.hero-construction-path-lower)',
+      )
+      if (!callout || paths.length !== 2) throw new Error('Hero seam annotation is missing')
+
+      const calloutRect = callout.getBoundingClientRect()
+      let closestArcX = Number.POSITIVE_INFINITY
+
+      for (const path of paths) {
+        const matrix = path.getScreenCTM()
+        if (!matrix) continue
+
+        const length = path.getTotalLength()
+        for (let index = 0; index <= 240; index += 1) {
+          const point = path.getPointAtLength(length * index / 240).matrixTransform(matrix)
+          if (point.y >= calloutRect.top && point.y <= calloutRect.bottom) {
+            closestArcX = Math.min(closestArcX, point.x)
+          }
+        }
+      }
+
+      return closestArcX - calloutRect.right
+    })
+
+    expect(gapToArcs).toBeGreaterThanOrEqual(24)
   })
 
   test('shows the supplied portrait and the approved hero construction layer', async ({ page }) => {

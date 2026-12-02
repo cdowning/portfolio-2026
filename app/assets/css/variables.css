@@ -83,6 +83,7 @@
     --page-gutter: clamp(1.25rem, 4vw, 4rem);
     --content-max: 100rem;
     --header-height: 5.25rem;
+    --site-header-height: 4.5rem;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --duration-fast: 160ms;
     --duration-medium: 360ms;

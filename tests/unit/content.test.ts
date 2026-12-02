@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { education, experience, navigation, profile, toolkit, workItems } from '../../app/content/site'
+import { education, experience, navigation, profile, resumeNavigation, toolkit, workItems } from '../../app/content/site'
 
 describe('portfolio content contract', () => {
   it('keeps the two public destinations and factual work links', () => {
@@ -10,9 +10,14 @@ describe('portfolio content contract', () => {
       { label: 'Experience', href: '/#experience' },
       { label: 'Contact', href: '/#contact' },
     ])
+    expect(resumeNavigation).toEqual([
+      { label: 'Portfolio work', href: '/#work' },
+      { label: 'Experience', href: '#experience' },
+      { label: 'Contact', href: '#contact' },
+    ])
     expect(workItems.map((item) => item.href)).toEqual([
       'https://storybook.caitlinhawley.com/',
-      'https://codepen.io/cdowning',
+      'https://codepen.io/cdowning/pen/dEVWKb',
       '/resume#experience',
     ])
   })
@@ -23,8 +28,8 @@ describe('portfolio content contract', () => {
     expect(profile.experienceLabel).toBe('15+ years')
     expect(profile.summary).toContain('15+ years of experience')
     expect(experience.map(({ company, title, shortPeriod }) => ({ company, title, shortPeriod }))).toEqual([
-      { company: 'Allocate', title: 'Senior Frontend Engineer', shortPeriod: '2026 — Present' },
-      { company: 'Allocate', title: 'Frontend Engineer', shortPeriod: '2024 — 2026' },
+      { company: 'Allocate', title: 'Senior Frontend Engineer', shortPeriod: '2025 — Present' },
+      { company: 'Allocate', title: 'Frontend Engineer', shortPeriod: '2024 — 2025' },
       { company: 'Quore', title: 'Frontend Developer', shortPeriod: '2016 — 2024' },
       { company: 'NIC, Inc', title: 'Senior User Interface Designer', shortPeriod: '2016' },
       { company: 'NIC, Inc', title: 'User Interface Designer', shortPeriod: '2011 — 2016' },
@@ -51,9 +56,9 @@ describe('portfolio content contract', () => {
       'Storybook',
       'Accessibility',
       'Design systems',
-      'Claude Code',
+      'Claude',
       'Codex',
-      'Spec-driven development',
+      'Spec-Driven Development',
     ])
   })
 })

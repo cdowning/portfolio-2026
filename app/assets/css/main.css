@@ -43,6 +43,10 @@
 }
 
 @layer base {
+  @media (min-width: 48rem) {
+    html { --site-header-height: var(--header-height); }
+  }
+
   html {
     background: var(--canvas);
     color: var(--text);

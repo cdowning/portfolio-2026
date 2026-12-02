@@ -5,30 +5,19 @@ import ResumeIntro from '~/components/resume/ResumeIntro.vue'
 import ResumePrint from '~/components/resume/ResumePrint.vue'
 import ResumeSkills from '~/components/resume/ResumeSkills.vue'
 import SiteContactFooter from '~/components/site/SiteContactFooter/SiteContactFooter.vue'
-import { usePrintResume } from '~/composables/usePrintResume'
+import { usePageSeo } from '~/composables/usePageSeo'
 import { education, experience, profile, skillGroups, toolkit } from '~/content/site'
-import { createPageSeo, SEARCH_ROUTES } from '~/utils/seo'
 
-const { printResume } = usePrintResume()
 const capabilities = ['Vue.js', 'Nuxt', 'TypeScript', 'Accessibility', 'Design systems']
 
-const { canonical, meta } = createPageSeo({
-  requestUrl: import.meta.dev ? useRequestURL().origin : undefined,
-  siteUrl: useRuntimeConfig().public.siteUrl,
-  route: SEARCH_ROUTES.resume,
-})
-
-useSeoMeta(meta)
-useHead({
-  link: [{ rel: 'canonical', href: canonical }],
-})
+usePageSeo('resume')
 </script>
 
 <template>
   <div class="resume-page">
     <div class="resume-web">
-      <main id="resume-content">
-        <ResumeIntro :profile="profile" :capabilities="capabilities" @print="printResume" />
+      <main id="resume-content" tabindex="-1">
+        <ResumeIntro :profile="profile" :capabilities="capabilities" />
         <ResumeSkills :groups="skillGroups" :profile="profile" />
         <ResumeExperience :roles="experience" />
         <ResumeEducationToolkit :education="education" :toolkit="toolkit" />

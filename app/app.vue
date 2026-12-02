@@ -3,10 +3,11 @@ import { computed } from 'vue'
 
 import SiteHeader from '~/components/site/SiteHeader/SiteHeader.vue'
 import { useEditorialMotion } from '~/composables/useEditorialMotion'
-import { navigation } from '~/content/site'
+import { navigation, resumeNavigation } from '~/content/site'
 
 const route = useRoute()
-const skipTarget = computed(() => route.path === '/resume' ? '#resume-content' : '#main-content')
+const isResume = computed(() => route.name === 'resume')
+const skipTarget = computed(() => isResume.value ? '#resume-content' : '#main-content')
 
 useEditorialMotion()
 </script>
@@ -14,7 +15,7 @@ useEditorialMotion()
 <template>
   <div class="app-shell">
     <a class="skip-link" :href="skipTarget">Skip to content</a>
-    <SiteHeader class="print-hidden" :items="navigation" />
+    <SiteHeader class="print-hidden" :items="isResume ? resumeNavigation : navigation" />
     <NuxtPage />
   </div>
 </template>

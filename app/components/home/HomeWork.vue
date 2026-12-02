@@ -8,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-  <section id="work" class="work" aria-labelledby="work-title" data-reveal>
+  <section id="work" class="work" aria-labelledby="work-title" tabindex="-1" data-reveal>
     <header class="work-heading">
       <div class="section-index"><span>Next</span><strong>02</strong></div>
       <div>
@@ -21,24 +21,28 @@ defineProps<{
 
     <div class="work-grid">
       <article v-for="item in items" :key="item.index" class="work-card">
-        <div class="specimen" :class="`specimen--${item.specimen}`" aria-hidden="true">
+        <figure v-if="item.specimen === 'interaction'" class="specimen specimen-example">
+          <img
+            src="/images/work/skeleton-loading.png"
+            alt="Three placeholder rows for content that is still loading"
+            width="798"
+            height="642"
+            loading="lazy"
+          >
+          <figcaption>CodePen example · Skeleton loading</figcaption>
+        </figure>
+        <div v-else class="specimen" :class="`specimen-${item.specimen}`" aria-hidden="true">
           <template v-if="item.specimen === 'components'">
             <div class="specimen-sidebar"><i v-for="n in 6" :key="n" /></div>
             <div class="specimen-canvas">
-              <small>Buttons</small><b>Component states</b>
+              <small>Illustration</small><b>Component states</b>
               <div class="specimen-buttons"><i /><i /><i /></div>
               <div class="specimen-rows"><span v-for="n in 3" :key="n" /></div>
             </div>
           </template>
-          <template v-else-if="item.specimen === 'interaction'">
-            <div class="flow"><i class="flow-active" /><i /><i /><i /></div>
-            <b>Profile flow</b><small>Clear steps. Less friction.</small>
-            <div class="form-lines"><i /><i /><i /></div>
-            <span class="specimen-button">Continue</span>
-          </template>
           <template v-else>
             <div class="system-top"><i /><i /><i /></div>
-            <b>Frontend system</b><small>Reusable patterns in production.</small>
+            <small>Illustration</small><b>Frontend systems</b>
             <div class="system-map"><i /><i /><i /><i /><i /></div>
           </template>
         </div>
@@ -57,9 +61,8 @@ defineProps<{
               :href="item.href"
               :target="item.external ? '_blank' : undefined"
               :rel="item.external ? 'noreferrer' : undefined"
-              :aria-label="`View ${item.title}`"
             >
-              View project <span aria-hidden="true">→</span>
+              {{ item.linkLabel }} <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -228,58 +231,22 @@ defineProps<{
   height: .8rem;
 }
 
-.specimen-interaction {
-  padding-top: 2.5rem;
-}
-
-.flow {
-  display: flex;
-  justify-content: space-between;
-  margin: .15rem 0 1.5rem;
-  position: relative;
-}
-
-.flow::before {
-  background: var(--rule-strong);
-  content: '';
-  height: 1px;
-  left: .5rem;
-  position: absolute;
-  right: .5rem;
-  top: .45rem;
-}
-
-.flow i {
-  background: var(--surface-raised);
-  border: 1px solid var(--support);
-  border-radius: 50%;
-  height: .9rem;
-  position: relative;
-  width: .9rem;
-}
-
-.flow .flow-active { background: var(--support); }
-
-.form-lines {
+.specimen-example {
   display: grid;
-  gap: .7rem;
-  width: 72%;
+  grid-template-rows: minmax(0, 1fr) auto;
+  margin: 0;
+  padding: 1.4rem .75rem .65rem;
 }
 
-.form-lines i {
-  border: 1px solid var(--rule);
-  height: 1.35rem;
+.specimen-example img {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
 }
 
-.specimen-button {
-  background: var(--support);
-  color: var(--canvas);
-  display: block;
-  font-size: var(--text-xs);
-  margin-top: .7rem;
-  padding: .45rem;
-  text-align: center;
-  width: 4.5rem;
+.specimen-example figcaption {
+  font-size: var(--text-sm);
+  padding-block-start: .5rem;
 }
 
 .specimen-systems {

@@ -23,13 +23,16 @@ const socialContacts = computed(() => props.profile.contacts.flatMap((contact) =
 </script>
 
 <template>
-  <footer id="contact" class="contact" data-reveal>
+  <footer id="contact" class="contact" aria-labelledby="contact-title" tabindex="-1" data-reveal>
     <CSectionMarker class="contact-marker" :number="sectionNumber" />
     <div class="contact-main">
-      <h2 class="contact-title">Let’s make something thoughtful.</h2>
+      <h2 id="contact-title" class="contact-title">Let’s make something thoughtful.</h2>
       <p class="contact-intro">I’m always open to meaningful conversations about interesting work.</p>
       <div class="contact-action">
-        <CButton class="contact-primary" :href="`mailto:${profile.email}`" tone="ink">Say hello</CButton>
+        <div class="contact-email">
+          <CButton class="contact-primary" :href="`mailto:${profile.email}`" tone="ink">Say hello</CButton>
+          <p>{{ profile.email }}</p>
+        </div>
         <svg class="contact-flight" viewBox="0 32.5 700 145" aria-hidden="true">
           <path
             class="contact-flight-path"
@@ -117,8 +120,19 @@ const socialContacts = computed(() => props.profile.contacts.flatMap((contact) =
   margin-top: 2rem;
 }
 
+.contact-email {
+  display: grid;
+  gap: .75rem;
+  justify-items: start;
+  min-width: 0;
+}
+
+.contact-email p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 .contact-primary {
-  justify-self: start;
   min-width: 13.75rem;
 }
 

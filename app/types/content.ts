@@ -28,6 +28,7 @@ export interface WorkItem {
   eyebrow: string
   description: string
   href: string
+  linkLabel: string
   external?: boolean
   tags: string[]
   specimen: 'components' | 'interaction' | 'systems'

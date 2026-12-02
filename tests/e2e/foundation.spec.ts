@@ -1,5 +1,20 @@
 import { expect, test } from '@playwright/test'
 
+interface StructuredDataEntity {
+  '@type': string
+  '@id': string
+  [key: string]: unknown
+}
+
+function readStructuredData(html: string): StructuredDataEntity[] {
+  const scripts = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+
+  return scripts.flatMap(([, json]) => {
+    const document = JSON.parse(json) as { '@graph'?: StructuredDataEntity[] }
+    return document['@graph'] ?? []
+  })
+}
+
 function expectSocialMetadata(
   html: string,
   path: '/' | '/resume/',
@@ -47,6 +62,27 @@ test('publishes both portfolio routes with complete server-rendered social metad
     'Frontend developer in Franklin, Tennessee with 15+ years building accessible Vue, Nuxt, TypeScript, and design-system interfaces.',
   )
 
+  const homeEntities = readStructuredData(homeHtml)
+  const homePerson = homeEntities.find(entity => entity['@type'] === 'Person')
+  const website = homeEntities.find(entity => entity['@type'] === 'WebSite')
+  const personId = `${localOrigin}/#person`
+
+  expect(homePerson).toMatchObject({
+    '@id': personId,
+    url: `${localOrigin}/`,
+    image: `${localOrigin}/images/hero-portrait-caitlin.png`,
+    sameAs: [
+      'https://www.linkedin.com/in/caitlindowning/',
+      'https://github.com/cdowning',
+      'https://codepen.io/cdowning',
+    ],
+  })
+  expect(website).toMatchObject({
+    '@id': `${localOrigin}/#website`,
+    url: `${localOrigin}/`,
+    author: { '@id': personId },
+  })
+
   expect(resume.status()).toBe(200)
   expect(resumeHtml).toContain('<title>Caitlin Hawley — Résumé</title>')
   expect(resumeHtml).toContain('<meta name="description" content="Explore Caitlin Hawley’s 15+ years of frontend experience across Vue, Nuxt, TypeScript, accessibility, and design systems.">')
@@ -58,6 +94,17 @@ test('publishes both portfolio routes with complete server-rendered social metad
     'Caitlin Hawley — Résumé',
     'Explore Caitlin Hawley’s 15+ years of frontend experience across Vue, Nuxt, TypeScript, accessibility, and design systems.',
   )
+
+  const resumeEntities = readStructuredData(resumeHtml)
+  const resumePerson = resumeEntities.find(entity => entity['@type'] === 'Person')
+  const profilePage = resumeEntities.find(entity => entity['@type'] === 'ProfilePage')
+
+  expect(resumePerson?.['@id']).toBe(personId)
+  expect(profilePage).toMatchObject({
+    '@id': `${localOrigin}/resume/#profile-page`,
+    url: `${localOrigin}/resume/`,
+    mainEntity: { '@id': personId },
+  })
 })
 
 test('serves the social preview as an image', async ({ request }) => {

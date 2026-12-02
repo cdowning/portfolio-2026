@@ -1,19 +1,23 @@
-import { onBeforeUnmount, onMounted, readonly, shallowRef } from 'vue'
+import { onBeforeUnmount, onMounted, readonly, shallowRef, watch } from 'vue'
 
-const sectionIds = ['work', 'about', 'contact'] as const
+const sectionIds = ['work', 'about', 'experience', 'contact'] as const
+type SectionId = (typeof sectionIds)[number]
 
 export function useActiveSection() {
-  const activeSection = shallowRef<(typeof sectionIds)[number]>('work')
+  const route = useRoute()
+  const activeSection = shallowRef<SectionId>()
   let frame = 0
 
   function updateActiveSection() {
     frame = 0
-    const threshold = Math.min(window.innerHeight * 0.34, 280)
-    let nextSection: (typeof sectionIds)[number] = 'work'
+    const threshold = window.innerHeight / 2
+    const atPageEnd = window.scrollY > 0
+      && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+    let nextSection: SectionId | undefined
 
     for (const id of sectionIds) {
       const section = document.getElementById(id)
-      if (section && section.getBoundingClientRect().top <= threshold) {
+      if (section && (atPageEnd || section.getBoundingClientRect().top <= threshold)) {
         nextSection = id
       }
     }
@@ -30,6 +34,8 @@ export function useActiveSection() {
     window.addEventListener('scroll', scheduleUpdate, { passive: true })
     window.addEventListener('resize', scheduleUpdate, { passive: true })
   })
+
+  watch(() => route.path, scheduleUpdate, { flush: 'post' })
 
   onBeforeUnmount(() => {
     window.removeEventListener('scroll', scheduleUpdate)

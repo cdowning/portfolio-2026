@@ -39,7 +39,9 @@ jobs:
       - name: Generate static site
         env:
           NUXT_PUBLIC_SITE_URL: https://dev.caitlinhawley.com
-        run: pnpm generate
+        run: |
+          pnpm generate
+          node scripts/verify-search-indexing.mjs
 
       - name: Install SSH password helper
         run: |

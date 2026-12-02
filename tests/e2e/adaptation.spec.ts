@@ -46,7 +46,7 @@ test.describe('responsive navigation and editorial motion', () => {
     await expect(navigation).not.toBeVisible()
   })
 
-  test('mobile Contact navigation leaves the footer heading clear of the sticky header', async ({ page }) => {
+  test('mobile Contact navigation scrolls the header out of view', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
     await page.waitForLoadState('networkidle')
@@ -57,10 +57,10 @@ test.describe('responsive navigation and editorial motion', () => {
 
     await expect.poll(async () => page.evaluate(() => {
       const header = document.querySelector<HTMLElement>('.site-header')
-      const footer = document.querySelector<HTMLElement>('footer#contact')
-      if (!header || !footer) throw new Error('Header or footer is missing')
-      return footer.getBoundingClientRect().top - header.getBoundingClientRect().bottom
-    })).toBeGreaterThanOrEqual(0)
+      if (!header) throw new Error('Header is missing')
+      return header.getBoundingClientRect().bottom
+    })).toBeLessThanOrEqual(0)
+    await expect(page.locator('#contact h2')).toBeInViewport()
   })
 
   test('desktop navigation reports the section currently in view', async ({ page }) => {
@@ -72,7 +72,28 @@ test.describe('responsive navigation and editorial motion', () => {
       .toHaveAttribute('aria-current', 'location')
   })
 
-  test('Experience navigation returns from the résumé to the homepage timeline', async ({ page }) => {
+  for (const route of ['/', '/resume/']) {
+    test(`Experience is current in the header while scrolling ${route}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 })
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(route)
+      await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced')
+
+      const experience = page.locator('#experience')
+      await experience.evaluate((section) => {
+        window.scrollBy({
+          top: section.getBoundingClientRect().top - window.innerHeight * .45,
+          behavior: 'instant',
+        })
+      })
+
+      const activeLink = page.getByRole('navigation', { name: 'Primary' }).locator('[aria-current]')
+      await expect(activeLink).toHaveText('Experience')
+      await expect(activeLink).toHaveAttribute('aria-current', 'location')
+    })
+  }
+
+  test('Experience navigation lands on the résumé timeline', async ({ page }) => {
     await page.goto('/resume')
     await page.waitForFunction(() => document.documentElement.dataset.motion === 'enhanced')
 
@@ -83,8 +104,29 @@ test.describe('responsive navigation and editorial motion', () => {
 
     await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Experience' }).click()
 
-    await expect(page).toHaveURL(/\/#experience$/)
-    await expect(page.locator('#experience').getByRole('heading', { name: 'Experience' })).toBeVisible()
+    await expect(page).toHaveURL(/\/resume#experience$/)
+    await expect.poll(() => page.locator('#experience').evaluate((section) => {
+      const header = document.querySelector('.site-header')
+      const heading = section.querySelector('h2')
+      if (!header || !heading) throw new Error('Header or Experience heading is missing')
+      const headingBounds = heading.getBoundingClientRect()
+      return headingBounds.top >= header.getBoundingClientRect().bottom && headingBounds.bottom <= window.innerHeight
+    })).toBe(true)
+  })
+
+  test('mobile homepage work jump leaves its heading in view', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    await page.getByRole('link', { name: 'View my work' }).press('Enter')
+    await expect(page).toHaveURL(/\/#work$/)
+    await expect.poll(() => page.getByRole('heading', { name: 'Selected work' }).evaluate((heading) => {
+      const header = document.querySelector('.site-header')
+      if (!header) throw new Error('Header is missing')
+      const bounds = heading.getBoundingClientRect()
+      return bounds.top >= header.getBoundingClientRect().bottom && bounds.bottom <= window.innerHeight
+    })).toBe(true)
+    await expect(page.locator('#work')).toBeFocused()
   })
 
   test('reduced motion removes spatial reveals while retaining visible content', async ({ page }) => {

@@ -1,6 +1,6 @@
 # Search identity and canonicalization plan
 
-**Status:** In progress. Tasks 1–2 are complete; Task 3 has not started.
+**Status:** In progress. Tasks 1–3 are complete. Task 4's Nuxt indexing policy is verified in both builds, with the separate Storybook search check still open.
 
 ## Task 1: Centralize search identity and route facts
 
@@ -20,21 +20,21 @@
 
 ## Task 3: Add structured search identity
 
-- [ ] Define a shared factual `Person` entity with a stable canonical `@id`.
-- [ ] Source `sameAs` only from the typed LinkedIn, GitHub, and CodePen profile links.
-- [ ] Add homepage `WebSite` JSON-LD and associate it with the shared person identity.
-- [ ] Add résumé `ProfilePage` JSON-LD whose `mainEntity` references the same person identity.
-- [ ] Ensure portraits, page URLs, entity IDs, and other structured-data URLs are absolute and environment-aware.
-- [ ] Add unit and generated-HTML tests for valid JSON serialization, required entity shapes, stable IDs, and absence of invented claims.
-- [ ] Validate production-shaped output with a structured-data validator before deployment.
+- [x] Define a shared factual `Person` entity with a stable canonical `@id`.
+- [x] Source `sameAs` only from the typed LinkedIn, GitHub, and CodePen profile links.
+- [x] Add homepage `WebSite` JSON-LD and associate it with the shared person identity.
+- [x] Add résumé `ProfilePage` JSON-LD whose `mainEntity` references the same person identity.
+- [x] Ensure portraits, page URLs, entity IDs, and other structured-data URLs are absolute and environment-aware.
+- [x] Add unit and generated-HTML tests for valid JSON serialization, required entity shapes, stable IDs, and absence of invented claims.
+- [x] Validate production-shaped output with a structured-data validator before deployment.
 
 ## Task 4: Protect preview environments from indexing
 
-- [ ] Server-render a `robots` meta directive containing `noindex` on every development HTML route.
-- [ ] Keep development pages fetchable and preserve their complete Open Graph and Twitter preview metadata.
-- [ ] Ensure production routes do not inherit preview-only `noindex` behavior.
+- [x] Server-render a `robots` meta directive containing `noindex` on every development HTML route.
+- [x] Keep development pages fetchable and preserve their complete Open Graph and Twitter preview metadata.
+- [x] Ensure production routes do not inherit preview-only `noindex` behavior.
 - [ ] Keep Storybook and other preview surfaces out of the production sitemap and search surface.
-- [ ] Extend deployment tests to prove the development and production indexing policies differ as intended.
+- [x] Extend deployment tests to prove the development and production indexing policies differ as intended.
 
 ## Task 5: Align canonical URLs and redirects
 

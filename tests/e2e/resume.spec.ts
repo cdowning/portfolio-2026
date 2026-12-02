@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
 test.describe('résumé', () => {
@@ -94,15 +95,30 @@ test.describe('résumé', () => {
     }
   })
 
-  test('the print control invokes the browser print action', async ({ page }) => {
-    await page.evaluate(() => {
-      window.print = () => {
-        document.documentElement.dataset.printInvoked = 'true'
-      }
-    })
+  test('downloads the approved one-page PDF using the keyboard', async ({ page, request }, testInfo) => {
+    const link = page.getByRole('link', { name: 'Download résumé' })
+    await expect(link).toHaveAttribute('href', '/caitlin-hawley-resume.pdf')
+    await expect(link).toHaveAttribute('download', '')
+    await expect(page.getByRole('button', { name: 'Print résumé' })).toHaveCount(0)
+    await expect(page.getByText('Cmd + P', { exact: true })).toHaveCount(0)
 
-    await page.getByRole('button', { name: 'Print résumé' }).click()
-    await expect(page.locator('html')).toHaveAttribute('data-print-invoked', 'true')
+    const response = await request.get('/caitlin-hawley-resume.pdf')
+    expect(response.ok()).toBe(true)
+    expect(response.headers()['content-type']).toContain('application/pdf')
+    const approvedPdf = readFileSync(new URL('../../public/caitlin-hawley-resume.pdf', import.meta.url))
+    expect(await response.body()).toEqual(approvedPdf)
+
+    await link.focus()
+    const pendingDownload = page.waitForEvent('download')
+    await page.keyboard.press('Enter')
+    const download = await pendingDownload
+    expect(download.suggestedFilename()).toBe('caitlin-hawley-resume.pdf')
+    const pdfPath = testInfo.outputPath('downloaded-resume.pdf')
+    await download.saveAs(pdfPath)
+    expect(readFileSync(pdfPath)).toEqual(approvedPdf)
+    const info = execFileSync('pdfinfo', [pdfPath], { encoding: 'utf8' })
+    expect(info).toMatch(/^Pages:\s+1$/m)
+    expect(info).toMatch(/^Page size:\s+612 x 792 pts \(letter\)$/m)
   })
 
   test('keeps print white and black when the screen theme is dark', async ({ page }) => {
