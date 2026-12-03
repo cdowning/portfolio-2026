@@ -191,7 +191,7 @@ test.describe('homepage composition', () => {
 
     await expect(page.getByText('12 Projects')).toHaveCount(0)
     await expect(page.getByText('28 Tasks')).toHaveCount(0)
-    await expect(page.getByRole('img', { name: /Sunlight spilling over clouds/i })).toBeVisible()
+    await expect(page.getByRole('img', { name: /Hand-drawn desktop and mobile wireframes/i })).toBeVisible()
   })
 
   test('presents the expanded toolkit as one desktop row without a trailing rail', async ({ page }) => {

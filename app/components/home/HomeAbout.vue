@@ -17,13 +17,19 @@ defineProps<{
       <p>I build accessible, scalable interfaces with Vue and TypeScript, and I love turning complex problems into simple, elegant solutions.</p>
       <p>I’m especially drawn to work that combines design, technology, and human understanding to make the web a little more inclusive and a little more joyful.</p>
     </div>
-    <figure class="about-photo">
+    <figure class="about-sketch">
       <span class="about-tape" aria-hidden="true" />
-      <img src="/images/travel.jpg" alt="Sunlight spilling over clouds viewed from an airplane window">
-      <figcaption class="about-note" aria-hidden="true">Better interfaces<br>for a kinder internet.</figcaption>
+      <img
+        src="/images/about-wireframe-sketch.webp"
+        alt="Hand-drawn desktop and mobile wireframes on graph paper, with component sketches and design notes"
+        width="1086"
+        height="1448"
+        loading="lazy"
+      >
     </figure>
     <div class="about-method">
       <p class="about-method-note" aria-hidden="true">The same curiosity everywhere I go</p>
+      <p class="about-note">Better interfaces<br>for a kinder internet.</p>
       <svg viewBox="0 0 500 130" aria-hidden="true">
         <path d="M0 48C58 118 95 14 157 63s92 38 143-4 80-53 198 10" />
       </svg>
@@ -67,40 +73,43 @@ defineProps<{
   max-width: 43ch;
 }
 
-.about-photo {
+.about-sketch {
+  align-self: center;
+  justify-self: center;
   margin: 0;
-  padding: 1rem;
   position: relative;
   rotate: -1.5deg;
+  width: min(100%, 21rem);
 }
 
-.about-photo img {
-  aspect-ratio: .82;
-  border: .75rem solid var(--surface-raised);
-  box-shadow: 0 1rem 2rem var(--shadow);
-  height: 100%;
-  object-fit: cover;
+.about-sketch img {
+  box-shadow:
+    .12rem .2rem .3rem var(--shadow),
+    .7rem 1.1rem 1.65rem -.3rem var(--shadow);
+  display: block;
+  height: auto;
+  width: 100%;
 }
 
 .about-tape {
   background: color-mix(in srgb, var(--support-highlight) 70%, var(--canvas));
-  height: 2rem;
-  left: 31%;
+  height: 1.6rem;
+  left: 34%;
   opacity: .85;
   position: absolute;
-  top: .25rem;
-  width: 40%;
+  rotate: -3deg;
+  top: -.7rem;
+  width: 34%;
   z-index: 2;
 }
 
 .about-note {
-  bottom: -3rem;
+  color: var(--text-strong);
+  display: none;
   font-family: var(--font-note);
-  font-size: var(--text-md);
-  left: -5.5rem;
-  line-height: 1;
-  position: absolute;
-  rotate: -6deg;
+  font-size: var(--text-xl);
+  line-height: 1.15;
+  margin: 1rem 0 .75rem;
 }
 
 .about-method {
@@ -161,10 +170,8 @@ defineProps<{
   padding: 3rem 1.25rem;
 }
 
-.about-photo,
+.about-sketch,
 .about-method { grid-column: 2; }
-
-.about-note { display: none; }
 
 @media (min-width: 40rem) {
   .about { column-gap: 1rem; grid-template-columns: 2.5rem minmax(0, 1fr); }
@@ -177,7 +184,7 @@ defineProps<{
     padding: clamp(4rem, 6vw, 6.5rem) var(--page-gutter);
   }
 
-  .about-photo { grid-column: auto; }
+  .about-sketch { grid-column: auto; }
   .about-method { grid-column: 2 / -1; }
   .about-note { display: block; }
 }
