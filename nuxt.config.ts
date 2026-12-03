@@ -4,6 +4,9 @@ import { DEFAULT_LOCAL_ORIGIN, resolveSearchSite } from './app/utils/seo'
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL ?? DEFAULT_LOCAL_ORIGIN
 const { indexable } = resolveSearchSite(siteUrl)
 
+// A script-inserted stylesheet never blocks first paint. A head link with media=print does not work: Unhead resets media on hydration.
+const ADOBE_FONTS_LOADER_SCRIPT = `(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://use.typekit.net/dsu3xor.css';document.head.appendChild(l)})()`
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-09-21',
   devtools: { enabled: false },
@@ -43,10 +46,10 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#fdfbf9' },
         ...(!indexable ? [{ name: 'robots', content: 'noindex' }] : []),
       ],
-      script: [{ innerHTML: THEME_BOOTSTRAP_SCRIPT }],
+      script: [{ innerHTML: THEME_BOOTSTRAP_SCRIPT }, { innerHTML: ADOBE_FONTS_LOADER_SCRIPT }],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'stylesheet', href: 'https://use.typekit.net/dsu3xor.css' },
+        { rel: 'preconnect', href: 'https://use.typekit.net', crossorigin: '' },
       ],
     },
   },

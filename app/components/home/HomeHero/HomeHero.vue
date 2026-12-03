@@ -115,7 +115,9 @@ useHeroScrollMotion(hero, stage)
         <div class="hero-portrait-grid" aria-hidden="true" />
         <img
           class="hero-image"
-          src="/images/hero-portrait-caitlin.png"
+          src="/images/hero-portrait-caitlin-1098.webp"
+          srcset="/images/hero-portrait-caitlin-480.webp 480w, /images/hero-portrait-caitlin-600.webp 600w, /images/hero-portrait-caitlin-768.webp 768w, /images/hero-portrait-caitlin-1098.webp 1098w"
+          sizes="(min-width: 64rem) max(38vw, 27.5rem), (min-width: 40rem) min(92vw, 50rem), 100vw"
           alt="Caitlin Hawley smiling"
           width="1098"
           height="1433"

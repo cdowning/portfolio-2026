@@ -286,9 +286,7 @@ test.describe('homepage composition', () => {
     await expect.poll(() => note.evaluate(element => (
       getComputedStyle(element).fontFamily.replaceAll('"', '')
     ))).toBe('lindsey-signature, Dawning of a New Day, cursive')
-    await page.evaluate(() => document.fonts.ready)
-
-    expect(await page.evaluate(() => Array.from(document.fonts).some(font => (
+    await expect.poll(() => page.evaluate(() => Array.from(document.fonts).some(font => (
       font.family === 'lindsey-signature' && font.status === 'loaded'
     )))).toBe(true)
   })
@@ -486,11 +484,11 @@ test.describe('homepage composition', () => {
   test('shows the supplied portrait and the approved hero construction layer', async ({ page }) => {
     const portrait = page.getByRole('img', { name: 'Caitlin Hawley smiling' })
     await expect(portrait).toBeVisible()
-    await expect(portrait).toHaveAttribute('src', '/images/hero-portrait-caitlin.png')
-    await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => ({
-      width: image.naturalWidth,
-      height: image.naturalHeight,
-    }))).toEqual({ width: 1098, height: 1433 })
+    await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.currentSrc))
+      .toMatch(/\/images\/hero-portrait-caitlin-(480|600|768|1098)\.webp$/)
+    await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => (
+      image.naturalHeight ? image.naturalWidth / image.naturalHeight : 0
+    ))).toBeCloseTo(1098 / 1433, 2)
     await expect(page.getByText('Original source pending')).toHaveCount(0)
 
     const construction = page.locator('.hero-construction')
