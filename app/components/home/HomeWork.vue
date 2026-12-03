@@ -130,18 +130,10 @@ defineProps<{
 .work-grid {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(3, 1fr);
 }
 
 .work-card {
-  border-right: 1px solid var(--rule);
   min-width: 0;
-  padding-right: 1rem;
-}
-
-.work-card:last-child {
-  border-right: 0;
-  padding-right: 0;
 }
 
 .specimen {
@@ -352,11 +344,8 @@ defineProps<{
 .work-rule,
 .work-note { display: none; }
 
-.work-grid { grid-template-columns: 1fr; }
-
 .work-card {
   border-bottom: 1px solid var(--rule);
-  border-right: 0;
   padding: 0 0 2.5rem;
 }
 
@@ -375,15 +364,28 @@ defineProps<{
 }
 
 @media (min-width: 64rem) {
-  .work-grid { grid-template-columns: repeat(3, 1fr); }
+  .work-grid {
+    --work-column-gap: 2rem;
+
+    column-gap: var(--work-column-gap);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
   .work-card {
     border-bottom: 0;
-    border-right: 1px solid var(--rule);
-    padding: 0 1rem 0 0;
+    padding: 0;
+    position: relative;
   }
 
-  .work-card:last-child { border-right: 0; padding-right: 0; }
+  .work-card:not(:last-child)::after {
+    background: var(--rule);
+    content: '';
+    inline-size: 1px;
+    inset-block: 0;
+    inset-inline-start: calc(100% + var(--work-column-gap) / 2);
+    position: absolute;
+  }
+
   .specimen { max-height: none; }
 }
 </style>
