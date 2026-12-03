@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import SectionMarker from '~/components/ui/SectionMarker.vue'
-import SkillTag from '~/components/ui/SkillTag.vue'
+import CSectionMarker from '~/components/ui/CSectionMarker/CSectionMarker.vue'
+import CTag from '~/components/ui/CTag/CTag.vue'
 defineProps<{
   items: string[]
 }>()
@@ -8,15 +8,14 @@ defineProps<{
 
 <template>
   <section class="toolkit" aria-labelledby="toolkit-title" data-reveal>
-    <SectionMarker class="toolkit__marker" number="05" />
-    <header>
-      <h2 id="toolkit-title">Toolkit</h2>
-      <p>The tools that help ideas take shape.</p>
+    <CSectionMarker class="toolkit-marker" number="05" />
+    <header class="toolkit-header">
+      <h2 id="toolkit-title" class="toolkit-title">Toolkit</h2>
+      <p class="toolkit-copy">The tools that help ideas take shape.</p>
     </header>
-    <ul>
-      <SkillTag v-for="item in items" :key="item" :label="item" variant="ruled" />
+    <ul class="toolkit-list">
+      <CTag v-for="item in items" :key="item" :label="item" variant="ruled" />
     </ul>
-    <aside aria-hidden="true"><span>06</span><p>Tools<br>people<br>possibilities</p></aside>
   </section>
 </template>
 
@@ -25,73 +24,90 @@ defineProps<{
   align-items: center;
   border-bottom: 1px solid var(--rule);
   display: grid;
-  gap: 2rem;
-  grid-template-columns: 3rem 15rem 1fr 8rem;
+  gap: 1.5rem;
+  grid-template-columns: 3rem 13.5rem minmax(0, 1fr);
   padding: 2.5rem var(--page-gutter);
 }
 
-.toolkit__marker { align-self: stretch; }
+.toolkit-marker { align-self: stretch; }
 
-.toolkit h2 {
+.toolkit-title {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: var(--text-2xl);
   letter-spacing: -.04em;
   line-height: 1;
   margin-bottom: .7rem;
 }
 
-.toolkit header p,
-.toolkit aside p {
-  font-size: .55rem;
+.toolkit-copy {
+  font-size: var(--text-xs);
   letter-spacing: .25em;
   line-height: 1.65;
   margin: 0;
   text-transform: uppercase;
 }
 
-.toolkit ul {
+.toolkit-list {
+  --tag-font-size: var(--text-xs);
+  --tag-min-height: 3rem;
+  --tag-padding: .25rem .4rem;
+  --tag-text-align: left;
+
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0 clamp(.15rem, .45vw, .55rem);
+  grid-template-columns: repeat(12, max-content);
+  justify-content: space-between;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.toolkit :deep(.skill-tag) { font-size: .67rem; min-height: 3rem; padding: .25rem .65rem; text-align: left; }
-
-.toolkit aside {
-  align-self: stretch;
-  border-left: 1px solid var(--rule-strong);
-  padding-left: 1.5rem;
+.toolkit {
+  align-items: start;
+  column-gap: .5rem;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  padding: 3rem 1.25rem;
 }
 
-.toolkit aside span {
-  font-size: .65rem;
+.toolkit-marker { grid-row: 1 / 3; }
+
+.toolkit-list {
+  --tag-padding: .7rem .65rem;
+
+  gap: 0;
+  grid-column: 2;
+  grid-template-columns: repeat(2, 1fr);
 }
 
-.toolkit aside p {
-  margin-top: .5rem;
+@media (min-width: 40rem) {
+  .toolkit { column-gap: 1rem; grid-template-columns: 2.5rem minmax(0, 1fr); }
 }
 
-@media (max-width: 72rem) {
+@media (min-width: 48rem) {
   .toolkit {
+    align-items: center;
+    gap: 1.5rem;
     grid-template-columns: 3rem 12rem 1fr;
+    padding: 2.5rem var(--page-gutter);
   }
 
-  .toolkit aside { display: none; }
-  .toolkit ul { grid-template-columns: repeat(3, 1fr); }
-  .toolkit li { padding-block: .7rem; }
+  .toolkit-marker { grid-row: auto; }
+  .toolkit-list {
+    grid-column: 3;
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-@media (max-width: 42rem) {
+@media (min-width: 96rem) {
   .toolkit {
-    align-items: start;
-    gap: 1.5rem 1rem;
-    grid-template-columns: 2.5rem 1fr;
-    padding: 3rem 1.25rem;
+    grid-template-columns: 3rem 13.5rem minmax(0, 1fr);
   }
 
-  .toolkit__marker { grid-row: 1 / 3; }
-  .toolkit ul { grid-column: 2; grid-template-columns: repeat(2, 1fr); }
+  .toolkit-list {
+    --tag-padding: .25rem .4rem;
+
+    gap: 0 clamp(.15rem, .45vw, .55rem);
+    grid-template-columns: repeat(12, max-content);
+  }
 }
 </style>

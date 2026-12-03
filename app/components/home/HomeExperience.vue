@@ -1,37 +1,47 @@
 <script setup lang="ts">
-import ActionControl from '~/components/ui/ActionControl.vue'
-import SectionMarker from '~/components/ui/SectionMarker.vue'
+import CButton from '~/components/ui/CButton/CButton.vue'
+import CSectionMarker from '~/components/ui/CSectionMarker/CSectionMarker.vue'
+import CTimeline from '~/components/ui/CTimeline/CTimeline.vue'
 import type { ExperienceRole } from '~/types/content'
 
 defineProps<{
   experienceLabel: string
   roles: ExperienceRole[]
 }>()
+
+const roleKey = (role: ExperienceRole) => `${role.company}-${role.title}`
+const isCurrentRole = (role: ExperienceRole) => Boolean(role.current)
 </script>
 
 <template>
-  <section id="experience" class="experience" aria-labelledby="experience-title" data-reveal>
-    <SectionMarker class="experience__marker" number="04" />
-    <header class="experience__heading">
+  <section id="experience" class="experience" aria-labelledby="experience-title" tabindex="-1" data-reveal>
+    <CSectionMarker class="experience-marker" number="04" />
+    <header class="experience-heading">
       <h2 id="experience-title">Experience</h2>
       <p>{{ experienceLabel }} of building, learning, and growing.</p>
     </header>
-    <div class="experience__summary">
+    <div class="experience-summary">
       <strong>{{ experienceLabel }}</strong>
       <span>of frontend<br>development<br>experience</span>
     </div>
-    <ol class="experience__list">
-      <li v-for="role in roles" :key="`${role.company}-${role.title}`">
+    <CTimeline
+      v-slot="{ item: role }"
+      class="experience-list"
+      :items="roles"
+      :item-key="roleKey"
+      :is-current="isCurrentRole"
+    >
+      <div class="experience-role">
         <div>
           <strong>{{ role.title }}</strong>
           <span>{{ role.company }}</span>
         </div>
         <time>{{ role.shortPeriod }}</time>
         <p>{{ role.skills.join(' · ') }}</p>
-      </li>
-    </ol>
-    <div class="experience__aside" aria-hidden="true" />
-    <ActionControl class="experience__link" href="/resume">View full resume</ActionControl>
+      </div>
+    </CTimeline>
+    <div class="experience-aside" aria-hidden="true" />
+    <CButton class="experience-link" href="/resume">View full resume</CButton>
   </section>
 </template>
 
@@ -45,138 +55,154 @@ defineProps<{
   position: relative;
 }
 
-.experience__marker { grid-row: 1 / 3; }
+.experience-marker { grid-row: 1 / 3; }
 
-.experience__heading {
+.experience-heading {
   grid-column: 2 / 4;
 }
 
-.experience__heading h2 {
+.experience-heading h2 {
   font-family: var(--font-display);
-  font-size: 2.35rem;
+  font-size: var(--text-3xl);
   letter-spacing: -.04em;
   line-height: 1;
   margin-bottom: .7rem;
 }
 
-.experience__heading p,
-.experience__summary span {
-  font-size: .56rem;
+.experience-heading p,
+.experience-summary span {
+  font-size: var(--text-xs);
   letter-spacing: .28em;
   line-height: 1.65;
   text-transform: uppercase;
 }
 
-.experience__summary {
+.experience-summary {
   align-self: center;
   grid-column: 2;
 }
 
-.experience__summary strong,
-.experience__summary span {
+.experience-summary strong,
+.experience-summary span {
   display: block;
 }
 
-.experience__summary strong {
-  font-size: 2.1rem;
+.experience-summary strong {
+  font-size: var(--text-2xl);
   margin-bottom: 1rem;
 }
 
-.experience__list {
-  border-left: 1px solid var(--rule-strong);
+.experience-list {
+  --timeline-content-inset: 2rem;
+  --timeline-axis-position: 0rem;
+  --timeline-item-min-size: 4.4rem;
+  --timeline-marker-block-offset: 50%;
+
   grid-column: 3;
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 2rem;
 }
 
-.experience__list li {
+.experience-role {
   align-items: center;
   border-bottom: 1px solid var(--rule);
   display: grid;
   gap: 1.2rem;
   grid-template-columns: 1.1fr .65fr 1fr;
-  min-height: 4.4rem;
+  min-height: inherit;
   padding: .6rem 0;
-  position: relative;
 }
 
-.experience__list li::before {
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  content: '';
-  height: .6rem;
-  left: -2.35rem;
-  position: absolute;
-  width: .6rem;
-}
-
-.experience__list strong,
-.experience__list span {
+.experience-list strong,
+.experience-list span {
   display: block;
 }
 
-.experience__list strong {
-  font-size: .85rem;
+.experience-list strong {
+  font-size: var(--text-sm);
 }
 
-.experience__list span {
-  font-size: .54rem;
+.experience-list span {
+  font-size: var(--text-xs);
   letter-spacing: .22em;
   text-transform: uppercase;
 }
 
-.experience__list time,
-.experience__list p {
-  font-size: .68rem;
+.experience-list time,
+.experience-list p {
+  font-size: var(--text-xs);
   line-height: 1.4;
   margin: 0;
 }
 
-.experience__aside {
+.experience-aside {
   border-left: 1px solid var(--rule-strong);
   grid-column: 4;
   grid-row: 1 / 3;
   padding-left: 1.5rem;
 }
 
-.experience__link {
-  bottom: 2.25rem;
-  font-size: .75rem;
+.experience-link {
+  font-size: var(--text-xs);
+  grid-column: 2;
+  justify-self: start;
   min-height: 3.2rem;
-  position: absolute;
-  right: var(--page-gutter);
 }
 
-@media (max-width: 68rem) {
-  .experience {
-    grid-template-columns: 3rem 10rem 1fr;
-  }
-
-  .experience__aside { display: none; }
-  .experience__heading { grid-column: 2 / -1; }
+.experience {
+  column-gap: .5rem;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  padding: 3rem 1.25rem;
 }
 
-@media (max-width: 44rem) {
+.experience-aside { display: none; }
+.experience-marker { grid-column: 1; grid-row: 1 / 4; }
+
+.experience-heading,
+.experience-summary,
+.experience-list { grid-column: 2; }
+
+.experience-role {
+  align-items: start;
+  grid-template-columns: 1fr;
+  padding: 1rem 0;
+}
+
+@media (min-width: 40rem) {
   .experience {
-    gap: 2rem 1rem;
+    column-gap: 1rem;
     grid-template-columns: 2.5rem 1fr;
-    padding: 3rem 1.25rem 7rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .experience {
+    gap: 1.5rem 2.5rem;
+    grid-template-columns: 3rem 10rem 1fr;
+    padding: 3.5rem var(--page-gutter);
   }
 
-  .experience__heading,
-  .experience__summary,
-  .experience__list {
-    grid-column: 2;
+  .experience-marker { grid-row: 1 / 3; }
+  .experience-heading { grid-column: 2 / -1; }
+  .experience-summary { grid-column: 2; }
+  .experience-list { grid-column: 3; }
+  .experience-link {
+    grid-column: 3;
+    justify-self: end;
   }
 
-  .experience__marker { grid-row: 1 / 4; }
-
-  .experience__list li {
-    align-items: start;
-    grid-template-columns: 1fr;
-    padding: 1rem 0;
+  .experience-role {
+    align-items: center;
+    grid-template-columns: 1.1fr .65fr 1fr;
+    padding: .6rem 0;
   }
+}
+
+@media (min-width: 80rem) {
+  .experience {
+    grid-template-columns: 3rem 14rem 1fr 8rem;
+  }
+
+  .experience-aside { display: block; }
+  .experience-heading { grid-column: 2 / 4; }
+  .experience-link { grid-column: 3 / 5; }
 }
 </style>

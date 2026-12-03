@@ -14,6 +14,12 @@ export const navigation: NavigationItem[] = [
   { label: 'Contact', href: '/#contact' },
 ]
 
+export const resumeNavigation: NavigationItem[] = [
+  { label: 'Portfolio work', href: '/#work' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Contact', href: '#contact' },
+]
+
 export const profile: SiteProfile = {
   name: 'Caitlin Hawley',
   role: 'Frontend Developer',
@@ -41,6 +47,7 @@ export const workItems: WorkItem[] = [
     eyebrow: 'Scalable UI building blocks',
     description: 'A flexible, accessible component library built for consistency and real-world use.',
     href: 'https://storybook.caitlinhawley.com/',
+    linkLabel: 'Open Storybook',
     external: true,
     tags: ['Vue', 'TypeScript', 'Design systems', 'Accessibility'],
     specimen: 'components',
@@ -49,8 +56,9 @@ export const workItems: WorkItem[] = [
     index: '02',
     title: 'Interaction studies',
     eyebrow: 'People-centered experiences',
-    description: 'Exploring interaction patterns that make complex tasks feel simple and intuitive.',
-    href: 'https://codepen.io/cdowning',
+    description: 'A lightweight skeleton loading state shaped with CSS keyframes.',
+    href: 'https://codepen.io/cdowning/pen/dEVWKb',
+    linkLabel: 'Open skeleton demo on CodePen',
     external: true,
     tags: ['User research', 'Prototyping', 'Interaction design'],
     specimen: 'interaction',
@@ -61,6 +69,7 @@ export const workItems: WorkItem[] = [
     eyebrow: 'Ideas into production',
     description: 'Building performant, maintainable frontend systems that scale with people and product.',
     href: '/resume#experience',
+    linkLabel: 'Read work experience',
     tags: ['Vue', 'TypeScript', 'Nuxt', 'Tooling'],
     specimen: 'systems',
   },
@@ -69,9 +78,10 @@ export const workItems: WorkItem[] = [
 export const experience: ExperienceRole[] = [
   {
     company: 'Allocate',
+    current: true,
     title: 'Senior Frontend Engineer',
-    period: '2026 — Present',
-    shortPeriod: '2026 — Present',
+    period: 'July 2025 — Present',
+    shortPeriod: '2025 — Present',
     discipline: 'Product engineering',
     bullets: [
       'Develop rich, focused user experiences for new products.',
@@ -84,8 +94,8 @@ export const experience: ExperienceRole[] = [
   {
     company: 'Allocate',
     title: 'Frontend Engineer',
-    period: '2024 — 2026',
-    shortPeriod: '2024 — 2026',
+    period: 'April 2024 — July 2025',
+    shortPeriod: '2024 — 2025',
     discipline: 'Frontend engineering',
     bullets: [
       'Developed frontend web applications with Vue.js and TypeScript.',
@@ -98,7 +108,7 @@ export const experience: ExperienceRole[] = [
   {
     company: 'Quore',
     title: 'Frontend Developer',
-    period: 'October 2016 — 2024',
+    period: 'October 2016 — April 2024',
     shortPeriod: '2016 — 2024',
     discipline: 'Product development',
     bullets: [
@@ -164,8 +174,21 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: 'Tools I use',
-    items: ['Storybook', 'Figma', 'Tailwind', 'Git', 'VS Code', 'Jest'],
+    items: ['Storybook', 'Figma', 'Tailwind', 'Git', 'VS Code', 'Vitest', 'Claude', 'Codex', 'Spec-Driven Development'],
   },
 ]
 
-export const toolkit = ['Vue', 'TypeScript', 'JavaScript', 'Sass', 'Tailwind', 'Figma', 'Storybook', 'Accessibility', 'Design systems']
+export const toolkit = [
+  'Vue',
+  'TypeScript',
+  'JavaScript',
+  'Sass',
+  'Tailwind',
+  'Figma',
+  'Storybook',
+  'Accessibility',
+  'Design systems',
+  'Claude',
+  'Codex',
+  'Spec-Driven Development',
+]

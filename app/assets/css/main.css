@@ -1,72 +1,7 @@
 @layer reset, tokens, base, components, utilities;
 
-@font-face {
-  font-display: swap;
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 400;
-  src: url('/fonts/poppins-regular.woff2') format('woff2');
-}
-
-@font-face {
-  font-display: swap;
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 700;
-  src: url('/fonts/poppins-bold.woff2') format('woff2');
-}
-
-@font-face {
-  font-display: swap;
-  font-family: 'Work Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  src: url('/fonts/worksans-regular.woff2') format('woff2');
-}
-
-@font-face {
-  font-display: swap;
-  font-family: 'Work Sans';
-  font-style: italic;
-  font-weight: 400;
-  src: url('/fonts/worksans-italic.woff2') format('woff2');
-}
-
-@font-face {
-  font-display: swap;
-  font-family: 'Milkshake';
-  font-style: normal;
-  font-weight: 400;
-  src: url('/fonts/milkshake.woff2') format('woff2');
-}
-
-@layer tokens {
-  :root {
-    color-scheme: light;
-    --paper: #fdfbf9;
-    --paper-deep: #fbf6f1;
-    --ink: #252422;
-    --ink-strong: #0f0e0e;
-    --teal: #84a59d;
-    --teal-deep: #5c736e;
-    --blush: #ddb6b0;
-    --blush-light: #f5cac3;
-    --gold: #f6bd60;
-    --gold-deep: #c5974d;
-    --rule: #ded5cb;
-    --rule-strong: color-mix(in srgb, var(--ink) 44%, transparent);
-    --font-display: 'Poppins', sans-serif;
-    --font-body: 'Work Sans', sans-serif;
-    --font-note: 'Milkshake', cursive;
-    --page-gutter: clamp(1.25rem, 4vw, 4rem);
-    --content-max: 100rem;
-    --header-height: 5.25rem;
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --duration-fast: 160ms;
-    --duration-medium: 360ms;
-    --duration-draw: 650ms;
-  }
-}
+@import './fonts.css';
+@import './variables.css';
 
 @layer reset {
   *,
@@ -108,14 +43,18 @@
 }
 
 @layer base {
+  @media (min-width: 48rem) {
+    html { --site-header-height: var(--header-height); }
+  }
+
   html {
-    background: var(--paper);
-    color: var(--ink);
+    background: var(--canvas);
+    color: var(--text);
     font-family: var(--font-body);
   }
 
   body {
-    background: var(--paper);
+    background: var(--canvas);
     min-width: 20rem;
     overflow-x: clip;
   }
@@ -135,12 +74,17 @@
   }
 
   ::selection {
-    background: var(--gold);
-    color: var(--ink-strong);
+    background: var(--selection);
+    color: var(--on-selection);
+  }
+
+  footer ::selection {
+    background: var(--on-footer);
+    color: var(--footer);
   }
 
   :focus-visible {
-    outline: 2px solid var(--teal-deep);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 4px;
   }
 
@@ -158,7 +102,7 @@
     animation: editorial-reveal var(--duration-medium) var(--ease-out) both;
   }
 
-  html[data-motion='enhanced'] [data-reveal='hero'][data-revealed='true'] :is(.hero__arc, .resume-intro__arc) {
+  html[data-motion='enhanced'] [data-reveal='hero'][data-revealed='true'] :is(.hero-arc, .resume-intro-arc) {
     animation: drafting-assembly var(--duration-draw) var(--ease-out) 120ms both;
   }
 
@@ -172,14 +116,23 @@
     to { clip-path: inset(0); opacity: 1; }
   }
 
-  @media (max-width: 40rem) {
-    body.navigation-open { overflow: hidden; }
+  body.navigation-open { overflow: hidden; }
+
+  :where(a, button) {
+    align-items: center;
+    display: inline-flex;
+    min-height: 2.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 48rem) {
+    body.navigation-open { overflow: visible; }
 
     :where(a, button) {
-      align-items: center;
-      display: inline-flex;
-      min-height: 2.75rem;
-      overflow-wrap: anywhere;
+      align-items: normal;
+      display: inline;
+      min-height: 0;
+      overflow-wrap: normal;
     }
   }
 

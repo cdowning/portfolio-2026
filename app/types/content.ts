@@ -28,6 +28,7 @@ export interface WorkItem {
   eyebrow: string
   description: string
   href: string
+  linkLabel: string
   external?: boolean
   tags: string[]
   specimen: 'components' | 'interaction' | 'systems'
@@ -35,6 +36,7 @@ export interface WorkItem {
 
 export interface ExperienceRole {
   company: string
+  current?: boolean
   title: string
   period: string
   shortPeriod: string

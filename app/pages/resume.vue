@@ -1,40 +1,28 @@
 <script setup lang="ts">
-import ResumeContact from '~/components/resume/ResumeContact.vue'
 import ResumeEducationToolkit from '~/components/resume/ResumeEducationToolkit.vue'
 import ResumeExperience from '~/components/resume/ResumeExperience.vue'
 import ResumeIntro from '~/components/resume/ResumeIntro.vue'
 import ResumePrint from '~/components/resume/ResumePrint.vue'
 import ResumeSkills from '~/components/resume/ResumeSkills.vue'
-import { usePrintResume } from '~/composables/usePrintResume'
+import SiteContactFooter from '~/components/site/SiteContactFooter/SiteContactFooter.vue'
+import { usePageSeo } from '~/composables/usePageSeo'
 import { education, experience, profile, skillGroups, toolkit } from '~/content/site'
 
-const { printResume } = usePrintResume()
 const capabilities = ['Vue.js', 'Nuxt', 'TypeScript', 'Accessibility', 'Design systems']
 
-useSeoMeta({
-  title: 'Caitlin Hawley — Résumé',
-  description: `${profile.role} experience, skills, tools, and education.`,
-  ogTitle: 'Caitlin Hawley — Résumé',
-  ogDescription: profile.summary,
-  ogType: 'profile',
-  ogUrl: `${profile.website}/resume`,
-})
-
-useHead({
-  link: [{ rel: 'canonical', href: `${profile.website}/resume` }],
-})
+usePageSeo('resume')
 </script>
 
 <template>
   <div class="resume-page">
     <div class="resume-web">
-      <main id="resume-content">
-        <ResumeIntro :profile="profile" :capabilities="capabilities" @print="printResume" />
+      <main id="resume-content" tabindex="-1">
+        <ResumeIntro :profile="profile" :capabilities="capabilities" />
         <ResumeSkills :groups="skillGroups" :profile="profile" />
         <ResumeExperience :roles="experience" />
         <ResumeEducationToolkit :education="education" :toolkit="toolkit" />
       </main>
-      <ResumeContact :profile="profile" />
+      <SiteContactFooter :profile="profile" section-number="07" />
     </div>
     <ResumePrint
       :education="education"
