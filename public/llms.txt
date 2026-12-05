@@ -1,0 +1,49 @@
+# Caitlin Hawley
+
+> Personal portfolio and résumé of Caitlin Hawley, a frontend developer in Franklin, Tennessee with 15+ years of experience building accessible, reusable interfaces with Vue, Nuxt, TypeScript, and design systems. Currently Senior Frontend Engineer at Allocate.
+
+Base URL: https://www.caitlinhawley.com/
+
+The site has two pages: a single-page portfolio (selected work, about, experience, toolkit, contact) and a résumé page. A downloadable PDF résumé and a separately hosted Storybook component library are also available. The canonical host is `www.caitlinhawley.com`.
+
+### Summary
+
+- Role: Frontend developer; Senior Frontend Engineer at Allocate (July 2025 – present).
+- Focus: accessible interfaces, Vue, Nuxt, TypeScript, and design systems, combining design sensibility with human-centered solutions.
+- Core skills: Vue.js, Nuxt, TypeScript, JavaScript, HTML, CSS & Sass, accessibility, design systems.
+- Tools: Storybook, Figma, Tailwind, Git, VS Code, Vitest, Claude, Codex, spec-driven development.
+- Education: BFA, Interactive Media & Web Design, The Art Institute of Tennessee–Nashville (2007–2009).
+- Contact: caitlin.j.hawley@gmail.com
+
+### Career history
+
+- Allocate — Senior Frontend Engineer (July 2025 – present); Frontend Engineer (April 2024 – July 2025).
+- Quore — Frontend Developer (October 2016 – April 2024): global Vue.js components in Storybook, product experiences in Nuxt.
+- NIC, Inc — Senior User Interface Designer (May 2016 – October 2016); User Interface Designer (May 2011 – May 2016), including TN.gov usability work.
+- ARS Interactive — Frontend Developer (March 2010 – May 2011).
+
+## Pages
+
+The two pages of the site.
+
+- [Portfolio home](https://www.caitlinhawley.com/): Introduction, selected work (component library, interaction studies, frontend systems), how Caitlin works, experience timeline, toolkit, and contact links.
+- [Résumé](https://www.caitlinhawley.com/resume/): Full résumé: professional profile, core skills and tools, detailed role history with responsibilities, education, and contact details.
+
+## Work samples
+
+Public examples of frontend and design-system work.
+
+- [Component library (Storybook)](https://storybook.caitlinhawley.com/): Vue component library with docs for design-system colors and typography and for Avatar, Button, Input, Label, Logo, Modal, Navigation, Progress Bar, Radio, Select, Tabs, Tag, and Textarea components. Client-rendered; needs JavaScript.
+- [Skeleton loading demo (CodePen)](https://codepen.io/cdowning/pen/dEVWKb): A lightweight skeleton loading state built with CSS keyframes.
+
+## Downloads
+
+- [Résumé (PDF)](https://www.caitlinhawley.com/caitlin-hawley-resume.pdf): One-page printable résumé.
+
+## Profiles
+
+External profiles linked from the site.
+
+- [LinkedIn](https://www.linkedin.com/in/caitlindowning/): Professional profile.
+- [GitHub](https://github.com/cdowning): Code repositories.
+- [CodePen](https://codepen.io/cdowning): Front-end experiments and demos.

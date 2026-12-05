@@ -1,0 +1,15 @@
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/_nuxt/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  # Font and image filenames carry no content hash: a replaced file must keep its URL fresh.
+  <ElseIf "%{REQUEST_URI} =~ m#^/fonts/#">
+    Header set Cache-Control "public, max-age=31536000"
+  </ElseIf>
+  <ElseIf "%{REQUEST_URI} =~ m#^/images/#">
+    Header set Cache-Control "public, max-age=2592000"
+  </ElseIf>
+  <Else>
+    Header set Cache-Control "no-cache"
+  </Else>
+</IfModule>
