@@ -54,16 +54,21 @@ defineProps<{
             <p class="work-card-eyebrow">{{ item.eyebrow }}</p>
             <p class="work-card-description">{{ item.description }}</p>
             <ul class="work-card-tags" aria-label="Technologies and disciplines">
-              <CTag v-for="tag in item.tags" :key="tag" :label="tag" />
+              <CTag v-for="tag in item.tags" :key="tag" :label="tag" :title="item.tagTitles?.[tag]" />
             </ul>
-            <a
-              class="work-card-link"
-              :href="item.href"
-              :target="item.external ? '_blank' : undefined"
-              :rel="item.external ? 'noreferrer' : undefined"
-            >
-              {{ item.linkLabel }} <span aria-hidden="true">→</span>
-            </a>
+            <div :class="{ 'work-card-links': item.relatedLink }">
+              <a
+                class="work-card-link"
+                :href="item.href"
+                :target="item.external ? '_blank' : undefined"
+                :rel="item.external ? 'noreferrer' : undefined"
+              >
+                {{ item.linkLabel }} <span aria-hidden="true">→</span>
+              </a>
+              <a v-if="item.relatedLink" class="work-card-link" :href="item.relatedLink.href">
+                {{ item.relatedLink.label }} <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </div>
       </article>
@@ -325,6 +330,17 @@ defineProps<{
   font-size: var(--text-xs);
   text-decoration-color: var(--rule-strong);
   text-underline-offset: .3rem;
+}
+
+.work-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+}
+
+.work-card-links .work-card-link {
+  align-content: center;
+  min-block-size: 2.75rem;
 }
 
 .work-card-link span {

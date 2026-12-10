@@ -27,7 +27,7 @@ export const profile: SiteProfile = {
   location: 'Franklin, Tennessee',
   experienceLabel: '15+ years',
   website: 'https://www.caitlinhawley.com',
-  shortSummary: 'Frontend developer with a passion for design.',
+  shortSummary: 'I’m a senior frontend engineer in Franklin, Tennessee, building accessible interfaces with Vue.js, TypeScript, and CSS.',
   summary:
     'Frontend developer with 15+ years of experience turning visual ideas into clear, reusable interfaces. I focus on accessible interfaces, Vue, Nuxt, TypeScript, and design systems — combining design sensibility with practical, human-centered solutions.',
   approach:
@@ -66,11 +66,13 @@ export const workItems: WorkItem[] = [
   {
     index: '03',
     title: 'Frontend systems',
-    eyebrow: 'Ideas into production',
-    description: 'Building performant, maintainable frontend systems that scale with people and product.',
-    href: '/resume#experience',
-    linkLabel: 'Read work experience',
-    tags: ['Vue', 'TypeScript', 'Nuxt', 'Tooling'],
+    eyebrow: 'Portfolio case study',
+    description: 'One Vue.js timeline serves the homepage and résumé. A typed slot shapes each layout, CSS custom properties position the markers, and aria-current identifies the current role.',
+    href: '#experience',
+    linkLabel: 'See the homepage timeline',
+    relatedLink: { href: '/resume/#experience', label: 'See the résumé timeline' },
+    tags: ['Vue', 'TypeScript', 'CSS', 'Accessibility'],
+    tagTitles: { Vue: 'Vue.js' },
     specimen: 'systems',
   },
 ]

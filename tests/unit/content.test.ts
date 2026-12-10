@@ -18,8 +18,9 @@ describe('portfolio content contract', () => {
     expect(workItems.map((item) => item.href)).toEqual([
       'https://storybook.caitlinhawley.com/',
       'https://codepen.io/cdowning/pen/dEVWKb',
-      '/resume#experience',
+      '#experience',
     ])
+    expect(workItems.at(-1)?.relatedLink?.href).toBe('/resume/#experience')
   })
 
   it('keeps verified identity, experience, and education data', () => {

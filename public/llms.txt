@@ -1,6 +1,6 @@
 # Caitlin Hawley
 
-> Personal portfolio and résumé of Caitlin Hawley, a frontend developer in Franklin, Tennessee with 15+ years of experience building accessible, reusable interfaces with Vue, Nuxt, TypeScript, and design systems. Currently Senior Frontend Engineer at Allocate.
+> Personal portfolio and résumé of Caitlin Hawley, a senior frontend engineer in Franklin, Tennessee with 15+ years of experience building accessible interfaces with Vue.js, Nuxt, TypeScript, and CSS. Currently Senior Frontend Engineer at Allocate.
 
 Base URL: https://www.caitlinhawley.com/
 
@@ -26,7 +26,7 @@ The site has two pages: a single-page portfolio (selected work, about, experienc
 
 The two pages of the site.
 
-- [Portfolio home](https://www.caitlinhawley.com/): Introduction, selected work (component library, interaction studies, frontend systems), how Caitlin works, experience timeline, toolkit, and contact links.
+- [Portfolio home](https://www.caitlinhawley.com/): Introduction, selected work (component library, interaction studies, and Timeline case study), how Caitlin works, experience timeline, toolkit, and contact links.
 - [Résumé](https://www.caitlinhawley.com/resume/): Full résumé: professional profile, core skills and tools, detailed role history with responsibilities, education, and contact details.
 
 ## Work samples
@@ -35,6 +35,7 @@ Public examples of frontend and design-system work.
 
 - [Component library (Storybook)](https://storybook.caitlinhawley.com/): Vue component library with docs for design-system colors and typography and for Avatar, Button, Input, Label, Logo, Modal, Navigation, Progress Bar, Radio, Select, Tabs, Tag, and Textarea components. Client-rendered; needs JavaScript.
 - [Skeleton loading demo (CodePen)](https://codepen.io/cdowning/pen/dEVWKb): A lightweight skeleton loading state built with CSS keyframes.
+- [Timeline case study](https://www.caitlinhawley.com/#work): A shared Vue.js component uses a typed slot, CSS custom properties, and current-role semantics across the [homepage timeline](https://www.caitlinhawley.com/#experience) and [résumé timeline](https://www.caitlinhawley.com/resume/#experience).
 
 ## Downloads
 
