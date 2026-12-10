@@ -5,6 +5,42 @@ test.describe('homepage composition', () => {
     await page.goto('/')
   })
 
+  test('includes the visible brand text in the home link accessible name', async ({ page }) => {
+    const homeLink = page.getByRole('banner').locator('a[href="/"]')
+
+    await expect(homeLink).toHaveAccessibleName(/Caitlin Hawley Frontend developer/i)
+  })
+
+  test('publishes the frontend introduction and links both Timeline examples', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(page.getByText('I’m a senior frontend engineer in Franklin, Tennessee, building accessible interfaces with Vue.js, TypeScript, and CSS.')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'View my work' })).toHaveAttribute('href', '#work')
+
+    const work = page.getByRole('region', { name: 'Selected work' })
+    const caseStudy = work.getByRole('article').filter({
+      has: page.getByRole('heading', { name: 'Frontend systems', exact: true }),
+    })
+    await expect(caseStudy.getByText(/CSS custom properties/)).toBeVisible()
+    await expect(caseStudy.getByText(/aria-current/)).toBeVisible()
+    const tags = caseStudy.getByRole('list', { name: 'Technologies and disciplines' }).getByRole('listitem')
+    await expect(tags).toHaveText(['Vue', 'TypeScript', 'CSS', 'Accessibility'])
+    await expect(tags.filter({ hasText: /^Vue$/ })).toHaveAttribute('title', 'Vue.js')
+
+    const homepageExample = caseStudy.getByRole('link', { name: 'See the homepage timeline' })
+    const resumeExample = caseStudy.getByRole('link', { name: 'See the résumé timeline' })
+    await homepageExample.focus()
+    await expect(homepageExample).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/\/#experience$/)
+    await expect(page.locator('#experience .timeline')).toBeVisible()
+
+    await resumeExample.focus()
+    await expect(resumeExample).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/\/resume\/#experience$/)
+    await expect(page.locator('#experience .timeline')).toBeVisible()
+  })
+
   test('presents the approved editorial structure and primary navigation', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await expect(page.getByRole('banner')).toBeVisible()
@@ -184,9 +220,9 @@ test.describe('homepage composition', () => {
       'href',
       'https://codepen.io/cdowning/pen/dEVWKb',
     )
-    await expect(page.getByRole('link', { name: 'Read work experience' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'See the résumé timeline' })).toHaveAttribute(
       'href',
-      '/resume#experience',
+      '/resume/#experience',
     )
 
     await expect(page.getByText('12 Projects')).toHaveCount(0)

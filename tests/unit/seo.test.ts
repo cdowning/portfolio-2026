@@ -78,7 +78,7 @@ describe('search identity and canonical routes', () => {
         key: 'home',
         path: '/',
         title: 'Caitlin Hawley — Frontend Developer & Design System Builder',
-        description: 'Frontend developer in Franklin, Tennessee with 15+ years building accessible Vue, Nuxt, TypeScript, and design-system interfaces.',
+        description: 'Senior frontend engineer in Franklin, Tennessee building accessible interfaces and design systems with Vue.js, TypeScript, and CSS.',
         ogTitle: 'Caitlin Hawley — Frontend Developer',
         ogType: 'website',
       },

@@ -27,7 +27,7 @@ function currentState(item: NavigationItem): 'location' | undefined {
 
 <template>
   <header class="site-header">
-    <NuxtLink class="brand" to="/" aria-label="Caitlin Hawley, home" @click="close()">
+    <NuxtLink class="brand" to="/" @click="close()">
       <strong>Caitlin Hawley</strong>
       <span>Frontend developer</span>
     </NuxtLink>

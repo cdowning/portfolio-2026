@@ -51,7 +51,9 @@ test('publishes both portfolio routes with complete server-rendered social metad
   expect(home.status()).toBe(200)
   const localOrigin = new URL(home.url()).origin
   expect(homeHtml).toContain('<title>Caitlin Hawley — Frontend Developer &amp; Design System Builder</title>')
-  expect(homeHtml).toContain('<meta name="description" content="Frontend developer in Franklin, Tennessee with 15+ years building accessible Vue, Nuxt, TypeScript, and design-system interfaces.">')
+  expect(homeHtml).toContain('<meta name="description" content="Senior frontend engineer in Franklin, Tennessee building accessible interfaces and design systems with Vue.js, TypeScript, and CSS.">')
+  expect(homeHtml).toContain('I’m a senior frontend engineer in Franklin, Tennessee, building accessible interfaces with Vue.js, TypeScript, and CSS.')
+  expect(homeHtml).toContain('One Vue.js timeline serves the homepage and résumé.')
   expect(homeHtml).toContain('<meta property="og:title" content="Caitlin Hawley — Frontend Developer">')
   expect(homeHtml).toContain("localStorage.getItem('caitlin-theme')")
   expectSocialMetadata(
@@ -59,7 +61,7 @@ test('publishes both portfolio routes with complete server-rendered social metad
     '/',
     localOrigin,
     'Caitlin Hawley — Frontend Developer',
-    'Frontend developer in Franklin, Tennessee with 15+ years building accessible Vue, Nuxt, TypeScript, and design-system interfaces.',
+    'Senior frontend engineer in Franklin, Tennessee building accessible interfaces and design systems with Vue.js, TypeScript, and CSS.',
   )
 
   const homeEntities = readStructuredData(homeHtml)

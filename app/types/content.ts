@@ -30,7 +30,9 @@ export interface WorkItem {
   href: string
   linkLabel: string
   external?: boolean
+  relatedLink?: NavigationItem
   tags: string[]
+  tagTitles?: Partial<Record<string, string>>
   specimen: 'components' | 'interaction' | 'systems'
 }
 
