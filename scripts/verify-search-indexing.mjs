@@ -6,9 +6,13 @@ const origin = new URL(siteUrl).origin
 const isProduction = origin === 'https://www.caitlinhawley.com'
 const output = new URL('../.output/public/', import.meta.url)
 
-for (const [file, route] of [
+const publicPages = [
   ['index.html', '/'],
   ['resume/index.html', '/resume/'],
+]
+
+for (const [file, route] of [
+  ...publicPages,
   ['200.html'],
   ['404.html'],
 ]) {
@@ -25,6 +29,13 @@ for (const [file, route] of [
       assert.ok(head.includes(tag), `${file}: missing ${tag}`)
     }
   }
+}
+
+if (isProduction) {
+  const sitemap = readFileSync(new URL('sitemap.xml', output), 'utf8')
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url)
+
+  assert.deepEqual(urls.sort(), publicPages.map(([, route]) => `${origin}${route}`).sort(), 'sitemap URLs must match the public page canonicals')
 }
 
 console.log(`Verified generated indexing policy for ${origin}`)
